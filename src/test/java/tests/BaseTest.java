@@ -10,12 +10,23 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Optional;
 import org.testng.annotations.Parameters;
+import pages.*;
+import step.AccountStep;
+import step.ContactStep;
+import step.LoginStep;
 
 import java.util.HashMap;
 
 public class BaseTest {
-    protected WebDriver driver;
 
+    protected WebDriver driver;
+    protected BasePage basePage;
+    protected MainPage mainPage;
+    protected AccountPage accountPage;
+    protected ContactPage contactPage;
+    protected LoginStep loginStep;
+    protected AccountStep accountStep;
+    protected ContactStep contactStep;
 
     @Parameters({"browser"})
     @BeforeMethod(alwaysRun = true, description = "Настройка браузера")
@@ -37,8 +48,21 @@ public class BaseTest {
             driver = new EdgeDriver();
             driver.manage().window().maximize();
         }
+        basePage = new BasePage(driver) {
+            @Override
+            public BasePage isPageOpened() {
+                return null;
+            }
+        };
+        mainPage = new MainPage(driver);
+        accountPage = new AccountPage(driver);
+        contactPage = new ContactPage(driver);
+        loginStep = new LoginStep(driver);
+        accountStep = new AccountStep(driver);
+        contactStep = new ContactStep(driver);
         iTestContext.setAttribute("driver", driver);
     }
+
     @AfterMethod(alwaysRun = true, description = "Закрытие браузера")
     @Description("Закрытие браузера")
     public void tearDown() {
